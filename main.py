@@ -45,19 +45,16 @@ def main():
     signal.signal(signal.SIGTERM, signal_handler)
     
     try:
-        # Determine config file based on mode
+        # Determine mode and config
         if args.live:
-            config_file = 'config/production_config.json'
             logger.info("Starting MetaTrader 5 Trading Bot - LIVE MODE...")
         elif args.demo:
-            config_file = 'config/enhanced_config.json'
             logger.info("Starting MetaTrader 5 Trading Bot - DEMO MODE...")
         else:
-            config_file = args.config
             logger.info("Starting MetaTrader 5 Trading Bot...")
         
         # Initialize bot
-        bot = TradingBot(config_file)
+        bot = TradingBot(args.config)
         
         # Check if status requested
         if args.status:

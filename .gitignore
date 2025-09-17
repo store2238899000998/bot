@@ -72,7 +72,3 @@ Thumbs.db
 .env
 .env.local
 .env.production
-.env.railway
-
-# Railway specific
-.railway/
